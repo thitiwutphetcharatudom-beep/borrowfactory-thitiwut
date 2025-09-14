@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ยืม-คืนอุปกรณ์</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1>เมนู</h1>
+      <a href="index.html">หน้าหลัก</a>
+      <a href="borrow.html">ยืม/คืน</a>
+      <a href="status.html">เช็คสถานะ</a>
+      <button onclick="logout()">ออกจากระบบ</button>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+      <h2>แบบฟอร์มยืม/คืน</h2>
+      <form id="borrow-return-form">
+        <label for="firstname-input">ชื่อ</label>
+        <input type="text" id="firstname-input" required />
+
+        <label for="lastname-input">นามสกุล</label>
+        <input type="text" id="lastname-input" required />
+
+        <label for="department-input">แผนก</label>
+        <select id="department-input" required>
+          <option value="">-- เลือกแผนก --</option>
+          <option value="ฝ่ายผลิต">ฝ่ายผลิต</option>
+          <option value="ฝ่ายซ่อมบำรุง">ฝ่ายซ่อมบำรุง</option>
+          <option value="ฝ่ายคลัง">ฝ่ายคลัง</option>
+          <option value="ฝ่ายบุคคล">ฝ่ายบุคคล</option>
+        </select>
+
+        <label for="device-select">อุปกรณ์</label>
+        <select id="device-select"></select>
+
+        <label for="action-select">การดำเนินการ</label>
+        <select id="action-select" required>
+          <option value="borrow">ยืม</option>
+          <option value="return">คืน</option>
+        </select>
+
+        <label for="quantity-input">จำนวน</label>
+        <input type="number" id="quantity-input" required min="1" />
+
+        <button type="submit">บันทึก</button>
+        <p id="message"></p>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
